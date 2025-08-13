@@ -1,0 +1,109 @@
+<!-- Generate Slots Form -->
+ <div class="container-fluid py-3">
+
+<div class="card mt-4">
+  <div class="card-header">
+    <h5>Generate Slots</h5>
+  </div>
+
+  <form [formGroup]="slotForm" (ngSubmit)="submitSlot()">
+    <div class="card-body">
+      <div class="row g-3">
+
+        <!-- Tax Professional Dropdown -->
+        <div class="col-md-6">
+          <label for="taxProfessionalId" class="form-label">Select Tax Professional</label>
+          <select class="form-select" id="taxProfessionalId" formControlName="taxProfessionalId" (change)="onTaxProfessionalChange(($any($event.target)).value)"
+>
+            <option *ngFor="let pro of taxPros" [value]="pro.id">
+              {{ pro.firstName }} {{ pro.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Date Picker using reusable component -->
+<div class="col-md-6">
+  <label for="date" class="form-label">Select Date</label>
+  <input class="form-control" type="date" name="date" formControlName="date"/>
+</div>
+
+
+        <!-- Start Time -->
+        <div class="col-md-6">
+          <label for="startTime" class="form-label">Start Time</label>
+          <select class="form-select" id="startTime" formControlName="startTime">
+            <option *ngFor="let time of timeSlots" [value]="time">
+              {{ time }}
+            </option>
+          </select>
+        </div>
+
+        <!-- End Time -->
+        <div class="col-md-6">
+          <label for="endTime" class="form-label">End Time</label>
+          <select class="form-select" id="endTime" formControlName="endTime">
+            <option *ngFor="let time of timeSlots" [value]="time">
+              {{ time }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+      <button type="submit" class="btn btn-primary" [disabled]="slotForm.invalid">
+        {{ isEditMode ? 'Update Slot' : 'Generate Slots' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="resetSlotForm()" *ngIf="isEditMode">
+        Cancel Edit
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Display Existing Slots -->
+<div class="card mt-4">
+  <div class="card-header">
+    <h5>Slots for Tax Professional</h5>
+  </div>
+
+  <div class="card-body">
+    <h6 *ngIf="selectedProName" class="mb-3">
+      Slots for {{ selectedProName }}
+    </h6>
+
+    <div *ngIf="slots.length > 0; else noSlots">
+      <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col" *ngFor="let slot of slots; trackBy: trackById">
+          <div class="card h-100">
+            <div class="card-body">
+              <p><strong>Start:</strong> {{ slot.startTime | date: 'shortTime' }}</p>
+              <p><strong>End:</strong> {{ slot.endTime | date: 'shortTime' }}</p>
+              <p>
+                <strong>Status:</strong>
+                <span class="badge" [ngClass]="slot.isBooked ? 'bg-danger' : 'bg-success'">
+                  {{ slot.isBooked ? 'Booked' : 'Available' }}
+                </span>
+              </p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+              <button class="btn btn-sm btn-outline-primary" (click)="editSlot(slot)" title="Edit Slot">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteSlot(slot.id)" title="Delete Slot">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noSlots>
+      <p class="text-muted mt-3">No slots available for this tax professional.</p>
+    </ng-template>
+  </div>
+</div>
+
+</div>

@@ -1,0 +1,54 @@
+.layout-wrapper {
+  background-image: url('/assets/image2.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  /* optional */
+}
+
+.content-area {
+  background-color: rgba(142, 188, 240, 0.85);
+  /* optional: for readability */
+  border-radius: 10px;
+
+
+}
+
+.blurred-image {
+  filter: blur(5px);
+  /* Adjust the pixel value for desired blur intensity */
+  -webkit-filter: blur(5px);
+  /* For older WebKit browsers */
+}
+
+.bg-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* semi-transparent overlay */
+  z-index: 1;
+}
+
+.position-absolute {
+  z-index: 2;
+  /* ensure content is above the background */
+}
+
+.image-section {
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.image-section .content-overlay {
+  background-color: rgba(255, 255, 255, 0.8);
+  /* Optional: semi-transparent white bg */
+  padding: 20px;
+  border-radius: 8px;
+  color: #000;
+}

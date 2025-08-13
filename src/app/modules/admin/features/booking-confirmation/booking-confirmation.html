@@ -1,0 +1,55 @@
+<div class="container-fluid py-3">
+  <div class="container mt-4">
+    <h2 class="mb-4">Pending Booking Approvals</h2>
+
+    <div *ngFor="let booking of bookings" class="card mb-3 border-warning shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title text-primary">Booking #{{ booking.id }}</h5>
+
+        <p class="card-text"><strong>User:</strong> {{ booking.userName }}</p>
+        <p class="card-text"><strong>Tax Professional:</strong> {{ booking.taxProfessionalName }}</p>
+        <p class="card-text">
+          <strong>Slot:</strong>
+          {{ booking.startTime | date: 'shortTime' }} - {{ booking.endTime | date: 'shortTime' }}
+        </p>
+        <p class="card-text">
+          <strong>Date:</strong>
+          {{ booking.bookedOn | date: 'mediumDate' }}
+        </p>
+        <p class="card-text">
+          <strong>Status:</strong>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-success': booking.isApproved,
+              'bg-warning text-dark': !booking.isApproved
+            }"
+          >
+            {{ booking.isApproved ? 'Approved' : 'Pending' }}
+          </span>
+        </p>
+
+        <div class="d-flex gap-2 mt-3">
+          <button
+            class="btn btn-success"
+            (click)="approveBooking(booking.id)"
+            [disabled]="booking.isApproved"
+          >
+            Approve
+          </button>
+
+          <!-- <button
+            class="btn btn-outline-danger"
+            (click)="cancelBooking(booking.id)"
+          >
+            Cancel
+          </button> -->
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="bookings.length === 0" class="alert alert-info text-center">
+      No pending bookings to display.
+    </div>
+  </div>
+</div>

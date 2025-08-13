@@ -1,0 +1,36 @@
+.admin-dashboard-wrapper {
+  background-color: #f8f9fa; /* fallback light background */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.sidebar {
+  width: 300px;
+  background: linear-gradient(145deg, #343a40, #212529);
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #dee2e6;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+
+.content-area {
+  background-color: #ffffff;
+  overflow-y: auto;
+}

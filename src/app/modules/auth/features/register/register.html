@@ -1,0 +1,118 @@
+<form [formGroup]="registerForm" (ngSubmit)="registerUser()" novalidate>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg">
+          <div class="card-header bg-primary text-white text-center">
+            <h4><i class="fas fa-user-plus me-2"></i>Create Account</h4>
+          </div>
+
+          <div class="card-body">
+            <div class="row g-3">
+
+              <!-- First Name -->
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" formControlName="firstName" class="form-control"
+                  [ngClass]="{'is-invalid': registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched}"
+                  id="firstName" placeholder="Enter first name" />
+                <div class="invalid-feedback"
+                  *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+                  First Name is required.
+                </div>
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" formControlName="lastName" class="form-control"
+                  [ngClass]="{'is-invalid': registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched}"
+                  id="lastName" placeholder="Enter last name" />
+                <div class="invalid-feedback"
+                  *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+                  Last Name is required.
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-12">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" formControlName="email" class="form-control"
+                  [ngClass]="{'is-invalid': registerForm.get('email')?.invalid && registerForm.get('email')?.touched}"
+                  id="email" placeholder="Enter email address" />
+                <div class="invalid-feedback"
+                  *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+                  <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</span>
+                  <span *ngIf="registerForm.get('email')?.errors?.['email']">Please enter a valid email.</span>
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="col-md-12">
+                <label for="mobileNumber" class="form-label">Phone Number</label>
+                <input type="text" formControlName="mobileNumber" class="form-control"
+                  [ngClass]="{'is-invalid': registerForm.get('mobileNumber')?.invalid && registerForm.get('mobileNumber')?.touched}"
+                  id="mobileNumber" placeholder="Enter mobile number" />
+                <div class="invalid-feedback"
+                  *ngIf="registerForm.get('mobileNumber')?.invalid && registerForm.get('mobileNumber')?.touched">
+                  Mobile number is required.
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="col-md-6">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input [type]=" hideContent ? 'password' : 'text'" formControlName="password" class="form-control"
+                    [ngClass]="{'is-invalid': registerForm.get('password')?.invalid && registerForm.get('password')?.touched}"
+                    id="password" placeholder="Enter password" />
+                  <button type="button" class="btn btn-outline-secondary" (click)="hideContent = !hideContent">
+                    <i class="fas" [ngClass]="hideContent ? 'fa-eye-slash' : 'fa-eye'"></i>
+                  </button>
+                  <div class="invalid-feedback"
+                    *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+                    <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</span>
+                    <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6
+                      characters.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="col-md-6">
+                <label for="cpassword" class="form-label">Confirm Password</label>
+                <div class="input-group">
+                  <input [type]=" hideContent ? 'password' : 'text'" formControlName="cpassword" class="form-control"
+                    [ngClass]="{'is-invalid': registerForm.get('cpassword')?.invalid && registerForm.get('cpassword')?.touched}"
+                    id="cpassword" placeholder="Confirm password" />
+                  <button class="btn btn-outline-secondary" type="button" (click)=" hideContent = ! hideContent">
+                    <i class="fas" [ngClass]=" hideContent ? 'fa-eye-slash' : 'fa-eye'"></i>
+                  </button>
+                  <div class="invalid-feedback"
+                    *ngIf="registerForm.get('cpassword')?.touched && registerForm.get('cpassword')?.invalid">
+                    <span class="text-danger" *ngIf="registerForm.get('cpassword')?.errors?.['required']">Confirm password is required.</span>
+                  </div>
+                </div>
+                
+                <p class="position-fixed text-danger top-10 text-center" style="font-size: small;"
+                  *ngIf="registerForm.errors?.['mismatch'] && registerForm.touched"> Passwords do not match</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <button [disabled]="registerForm.invalid" class="btn btn-success" type="submit">
+              <i class="fas fa-user-check me-1"></i> Register
+            </button>
+            <div>
+              Already have an account?
+              <a routerLink="/auth/login" class="text-decoration-none">Login</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

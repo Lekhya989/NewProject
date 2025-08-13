@@ -1,0 +1,76 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center" style="background: linear-gradient(135deg, #e0f7fa, #ffffff);">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-lg rounded-4">
+      <div class="card-header bg-primary text-white text-center rounded-top-4">
+        <div class="d-flex flex-column align-items-center">
+          <i class="fas fa-file-invoice-dollar fa-3x mb-2"></i>
+          <h4 class="mb-0">Tax Manager Login</h4>
+        </div>
+      </div>
+      <div class="card-body p-4">
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+              <app-input-field
+                [id]="'email'"
+                [name]="'email'"
+                [placeholder]="'Enter your email'"
+                [type]="'email'"
+                formControlName="email"
+                [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+              </app-input-field>
+              <div class="invalid-feedback">
+                Valid email is required.
+              </div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-lock"></i></span>
+              <app-input-field 
+                [id]="'password'"
+                [name]="'password'"
+                [placeholder]="'Enter your password'"
+                [type]="hideContent ? 'password' : 'text'"
+                formControlName="password"
+                [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+              </app-input-field>
+              <button type="button" class="btn btn-outline-secondary" (click)="hideContent = !hideContent">
+                <i class="fas" [ngClass]="hideContent ? 'fa-eye' : 'fa-eye-slash'"></i>
+              </button>
+              <div class="invalid-feedback d-block" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                Password is required.
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid mb-2">
+            <app-button type="submit" severity="success" [disabled]="loginForm.invalid">
+               <i class="fas fa-sign-in-alt me-1"></i>
+                Login</app-button> 
+            <!-- <button type="submit" class="btn btn-success" [disabled]="loginForm.invalid">
+             
+            </button> -->
+          </div>
+
+          <!-- Register Link -->
+          <div class="text-center mt-3">
+            <small>
+              Don't have an account?
+              <a routerLink="/auth/register" class="text-decoration-none">Register</a>
+            </small>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

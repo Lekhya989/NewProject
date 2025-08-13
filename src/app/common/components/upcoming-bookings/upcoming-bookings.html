@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <!-- No Bookings Message -->
+  <div *ngIf="upcomingBookings.length === 0" class="text-center text-muted mt-5">
+    <i class="bi bi-calendar-x fs-1"></i>
+    <p class="fs-5 mt-2">No upcoming bookings available.</p>
+  </div>
+
+  <!-- Bookings Grid -->
+  <div class="row g-4" *ngIf="upcomingBookings.length > 0">
+    <div class="col-sm-12 col-md-6 col-lg-4" *ngFor="let booking of upcomingBookings">
+      <div class="card shadow-lg border-0 rounded-4 h-100">
+        <div class="card-body">
+          <!-- Header -->
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-calendar-check fs-3 text-primary me-3"></i>
+            <div>
+              <h5 class="mb-0 fw-bold">{{ booking.userName || 'Unknown User' }}</h5>
+              <small class="text-muted">Tax Appointment</small>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- Booking Times -->
+          <p class="mb-2">
+            <i class="bi bi-clock me-2 text-secondary"></i>
+            <strong>Start:</strong>
+            {{ booking.startTime | date: 'short' }}
+          </p>
+
+          <p class="mb-2">
+            <i class="bi bi-clock-history me-2 text-secondary"></i>
+            <strong>End:</strong>
+            {{ booking.endTime | date: 'short' }}
+          </p>
+
+          <!-- Status Badge -->
+          <div class="mt-4">
+            <span class="badge fs-6 px-3 py-2 rounded-pill"
+              [ngClass]="booking.isApproved ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'">
+              <i class="bi" [ngClass]="booking.isApproved ? 'bi-check-circle' : 'bi-hourglass-split'" class="me-1"></i>
+              {{ booking.isApproved ? 'Approved' : 'Pending Approval' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

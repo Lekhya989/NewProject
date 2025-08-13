@@ -1,0 +1,133 @@
+<div class="container-fluid py-3">
+
+
+  <!-- Form Card -->
+  <div class="card mt-4 shadow-sm animate__animated animate__fadeIn">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">{{ isEditMode ? 'Edit Tax Professional' : 'Add Tax Professional' }}</h5>
+    </div>
+
+    <form [formGroup]="taxProForm" (ngSubmit)="submitTaxPro()" novalidate>
+      <div class="card-body">
+        <div class="row g-3">
+          <!-- First Name -->
+          <div class="col-md-6">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" formControlName="firstName"
+              [ngClass]="{'is-invalid': taxProForm.get('firstName')?.invalid && taxProForm.get('firstName')?.touched}">
+            <div class="invalid-feedback" *ngIf="taxProForm.get('firstName')?.errors?.['required']">
+              First Name is required.
+            </div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="col-md-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" formControlName="lastName"
+              [ngClass]="{'is-invalid': taxProForm.get('lastName')?.invalid && taxProForm.get('lastName')?.touched}">
+            <div class="invalid-feedback" *ngIf="taxProForm.get('lastName')?.errors?.['required']">
+              Last Name is required.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" formControlName="email"
+              [ngClass]="{'is-invalid': taxProForm.get('email')?.invalid && taxProForm.get('email')?.touched}">
+            <div class="invalid-feedback" *ngIf="taxProForm.get('email')?.errors?.['required']">
+              Email is required.
+            </div>
+            <div class="invalid-feedback" *ngIf="taxProForm.get('email')?.errors?.['email']">
+              Please enter a valid email.
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="col-md-6">
+            <label class="form-label">Phone Number</label>
+            <input type="text" class="form-control" formControlName="phoneNumber"
+              [ngClass]="{'is-invalid': taxProForm.get('phoneNumber')?.invalid && taxProForm.get('phoneNumber')?.touched}">
+            <div class="invalid-feedback" *ngIf="taxProForm.get('phoneNumber')?.errors?.['required']">
+              Phone Number is required.
+            </div>
+          </div>
+
+          <!-- Speaks Spanish -->
+          <div class="col-md-6">
+            <label class="form-label">Speaks Spanish</label>
+            <select class="form-select" formControlName="speaksSpanish">
+              <option [value]="true">Yes</option>
+              <option [value]="false">No</option>
+            </select>
+          </div>
+
+          <!-- SMB Certified -->
+          <div class="col-md-6">
+            <label class="form-label">SMB Certified</label>
+            <select class="form-select" formControlName="smbCertified">
+              <option [value]="true">Yes</option>
+              <option [value]="false">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer text-end">
+        <button type="submit" class="btn btn-success me-2" [disabled]="taxProForm.invalid">
+          <i class="bi bi-check-circle"></i> {{ isEditMode ? 'Update' : 'Add' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card mt-4 shadow-sm animate__animated animate__fadeInUp">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Tax Professionals</h5>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0" *ngIf="taxPros.length > 0">
+          <thead class="table-light">
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Speaks Spanish</th>
+              <th>SMB Certified</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let pro of taxPros; trackBy: trackById">
+              <td>{{ pro.firstName }}</td>
+              <td>{{ pro.lastName }}</td>
+              <td>{{ pro.email }}</td>
+              <td>{{ pro.phoneNumber }}</td>
+              <td>{{ pro.speaksSpanish ? 'Yes' : 'No' }}</td>
+              <td>{{ pro.smbCertified ? 'Yes' : 'No' }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="editTaxPro(pro,pro.id)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteTaxPro(pro.id)">
+                  <i class="fa-regular fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="p-3 text-center text-muted" *ngIf="taxPros.length === 0">
+          No tax professionals available.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,32 @@
+<div class="container py-4">
+  <h2 class="mb-4">My Bookings</h2>
+
+  <div *ngIf="bookings.length === 0" class="alert alert-info text-center">
+    No bookings found.
+  </div>
+  <div  class="card mb-3 shadow-sm">
+    @for (booking of resultData; track $index) {
+    <div class="card-body">
+      <h5 class="card-title">{{ booking.taxProfessionalName || 'Tax Professional' }}</h5>
+      <p class="card-text">
+        <strong>Booked On:</strong> {{ booking.bookedOn | date:'medium' }}<br>
+        <strong>Start:</strong> {{ booking.startTime | date:'short' }}<br>
+        <strong>End:</strong> {{ booking.endTime | date:'short' }}
+      </p>
+      <span class="badge" [ngClass]="booking.isApproved ? 'bg-success' : 'bg-warning'">
+        {{ booking.isApproved ? 'Approved' : 'Pending' }}
+      </span>
+      <button class="btn btn-outline-danger btn-sm float-end" (click)="cancelBooking(booking.id)">
+        Cancel
+      </button>
+    </div>
+  }
+  </div>
+
+  <ngb-pagination
+    [collectionSize]="totalItems"
+    [(page)]="page"
+    [pageSize]="pageSize"
+    (pageChange)="onPageChange($event)"
+  ></ngb-pagination>
+</div>
